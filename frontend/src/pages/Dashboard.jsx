@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Grid2X2, Layers, LayoutList, Sparkles, UploadCloud } from 'lucide-react';
+import { Grid2X2, Layers, LayoutList, Sparkles, UploadCloud, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../api/axios';
 import NoteCard from '../components/NoteCard';
@@ -83,47 +83,57 @@ const Dashboard = () => {
   );
 
   const gridClass = viewMode === 'list'
-    ? 'grid grid-cols-1 gap-4'
-    : `grid grid-cols-1 ${compactMode ? 'xl:grid-cols-4 2xl:grid-cols-5 gap-4' : 'md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6'}`;
+    ? 'grid grid-cols-1 gap-5'
+    : `grid grid-cols-1 ${compactMode ? 'xl:grid-cols-4 2xl:grid-cols-5 gap-5' : 'md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6 hover:gap-8 transition-all duration-300'}`;
 
   return (
-    <div className="space-y-6 pb-16 pt-2">
-      <section className="surface-card overflow-hidden">
-        <div className="grid gap-6 p-6 sm:p-8 xl:grid-cols-[1.6fr_0.9fr]">
+    <div className="space-y-8 pb-20 pt-4 animate-fade-in relative z-10 w-full">
+      {/* Decorative background elements for dashboard */}
+      <div className="absolute top-0 right-0 -z-10 w-96 h-96 bg-purple-400/20 rounded-full blur-[100px] animate-pulse-glow" />
+      <div className="absolute top-40 left-10 -z-10 w-72 h-72 bg-indigo-400/20 rounded-full blur-[80px] animate-float" />
+      
+      <section className="app-shell relative overflow-hidden p-8 sm:p-10">
+        <div className="relative z-10 grid gap-8 xl:grid-cols-[1.6fr_1fr] items-center">
           <div>
-            <div className="chip mb-4 border-slate-900 bg-slate-900 text-white">
-              <Sparkles className="h-3.5 w-3.5" />
-              AI Notes Workspace
+            <div className="inline-flex cursor-default items-center gap-2 rounded-full border border-indigo-200/50 bg-indigo-50/50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-indigo-700 shadow-sm backdrop-blur-md transition-transform hover:scale-105 mb-6">
+              <Sparkles className="h-4 w-4 animate-pulse-glow" />
+              Semantic Search Active
             </div>
-            <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-              {searchQuery ? `Results for "${searchQuery}"` : 'Your notes, refined.'}
+            <h1 className="text-4xl font-black tracking-tight text-slate-900 sm:text-5xl lg:text-6xl mb-4 bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-800 bg-clip-text text-transparent">
+              {searchQuery ? `Results for "${searchQuery}"` : 'Your Notes, Evolved.'}
             </h1>
-            <p className="mt-3 max-w-2xl text-sm font-medium leading-6 text-slate-500 sm:text-base">
+            <p className="max-w-xl text-base font-medium leading-relaxed text-slate-500 sm:text-lg">
               {searchQuery
-                ? 'Matching documents across file names, summaries, and extracted key concepts.'
-                : 'A cleaner place to upload study material, extract the signal, and come back to the useful parts fast.'}
+                ? 'Semantically matching documents across concepts, summaries, and extracted vectors.'
+                : 'A premium workspace to upload study material, extract the core signal with AI, and find exactly what you need.'}
             </p>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-1">
-            <div className="rounded-[22px] bg-stone-100 p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Notes</p>
-              <p className="mt-2 text-3xl font-black text-slate-900">{notes.length}</p>
+          <div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-1">
+            <div className="glass-card flex items-center justify-between p-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1">Documents</p>
+                <p className="text-3xl font-black text-slate-800">{notes.length}</p>
+              </div>
+              <div className="h-12 w-12 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-500">
+                <Layers className="h-6 w-6" />
+              </div>
             </div>
-            <div className="rounded-[22px] bg-stone-100 p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Keywords</p>
-              <p className="mt-2 text-3xl font-black text-slate-900">{totalKeywords}</p>
-            </div>
-            <div className="rounded-[22px] bg-stone-100 p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Mode</p>
-              <p className="mt-2 text-lg font-black text-slate-900">{compactMode ? 'Compact' : 'Comfortable'}</p>
+            <div className="glass-card flex items-center justify-between p-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1">Keywords</p>
+                <p className="text-3xl font-black text-slate-800">{totalKeywords}</p>
+              </div>
+              <div className="h-12 w-12 rounded-full bg-purple-50 flex items-center justify-center text-purple-500">
+                <Sparkles className="h-6 w-6" />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="app-shell flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-3">
+      <section className="glass-card flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-4">
           <div className="segmented">
             <button
               type="button"
@@ -146,73 +156,76 @@ const Dashboard = () => {
           <div className="chip">
             {searchQuery ? 'Filtered view' : 'All notes'}
           </div>
-          <div className="chip">
-            {compactMode ? 'Compact cards from settings' : 'Relaxed spacing'}
-          </div>
         </div>
 
         <button
           type="button"
           onClick={() => setIsUploadModalOpen(true)}
-          className="flat-btn-primary"
+          className="btn-glowing"
         >
-          <UploadCloud className="h-4 w-4" />
-          Upload note
+          <UploadCloud className="h-5 w-5" />
+          Upload Document
         </button>
       </section>
 
       {error ? (
-        <div className="rounded-[22px] border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-600">
+        <div className="rounded-[24px] border border-red-200/60 bg-red-50/60 p-6 text-sm font-semibold text-red-600 backdrop-blur-md shadow-sm">
           {error}
         </div>
       ) : loading ? (
         <div className={gridClass}>
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="surface-card h-56 p-6">
-              <div>
-                <div className="mb-5 h-5 w-3/4 animate-pulse rounded-md bg-slate-100"></div>
-                <div className="mb-6 space-y-3">
-                  <div className="h-2.5 w-full animate-pulse rounded-full bg-slate-100"></div>
-                  <div className="h-2.5 w-5/6 animate-pulse rounded-full bg-slate-100" style={{ animationDelay: '100ms' }}></div>
-                  <div className="h-2.5 w-3/4 animate-pulse rounded-full bg-slate-100" style={{ animationDelay: '200ms' }}></div>
+            <div key={i} className="glass-card h-[260px] p-6 flex flex-col">
+              <div className="flex-1">
+                <div className="mb-6 h-6 w-3/4 animate-pulse rounded-lg bg-slate-200/50"></div>
+                <div className="mb-6 space-y-4">
+                  <div className="h-3 w-full animate-pulse rounded-full bg-slate-200/50"></div>
+                  <div className="h-3 w-5/6 animate-pulse rounded-full bg-slate-200/50" style={{ animationDelay: '100ms' }}></div>
+                  <div className="h-3 w-3/4 animate-pulse rounded-full bg-slate-200/50" style={{ animationDelay: '200ms' }}></div>
                 </div>
+              </div>
+              <div className="mt-auto flex gap-2">
+                <div className="h-6 w-16 animate-pulse rounded-full bg-slate-200/50"></div>
+                <div className="h-6 w-20 animate-pulse rounded-full bg-slate-200/50"></div>
               </div>
             </div>
           ))}
         </div>
       ) : notes.length === 0 ? (
-        <div className="surface-card flex min-h-[420px] flex-col items-center justify-center p-12 text-center">
-          <div className="mb-5 rounded-[24px] bg-stone-100 p-5 shadow-sm">
-            <Layers className="h-8 w-8 text-slate-500" />
+        <div className="app-shell flex lg:min-h-[500px] flex-col items-center justify-center p-12 text-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-indigo-50/30"></div>
+          <div className="mb-8 rounded-[32px] bg-white/80 p-6 shadow-xl backdrop-blur-md animate-levitate border border-white">
+            <Layers className="h-12 w-12 text-indigo-500" />
           </div>
-          <h3 className="mb-2 text-xl font-black text-slate-900">
-            {searchQuery ? 'No documents found' : 'Your locker is empty'}
+          <h3 className="mb-4 text-3xl font-black tracking-tight text-slate-800">
+            {searchQuery ? 'No documents found' : 'Your Locker is Empty'}
           </h3>
-          <p className="mb-8 max-w-sm text-sm font-medium leading-relaxed text-slate-500">
+          <p className="mb-10 max-w-md text-base font-medium leading-relaxed text-slate-500">
             {searchQuery
-              ? `We couldn't find anything matching "${searchQuery}". Try different keywords.`
-              : 'Upload a PDF or text file to generate an intelligent AI study guide automatically.'}
+              ? `We couldn't find a semantic match for "${searchQuery}". Try different conceptual searches.`
+              : 'Upload a PDF or text file to let our AI models automatically generate an intelligent study guide, and index it for vector search.'}
           </p>
           {!searchQuery && (
             <button
               onClick={() => setIsUploadModalOpen(true)}
-              className="flat-btn-primary"
+              className="btn-glowing px-8 py-4 text-lg shadow-indigo-500/50"
             >
-              Upload Document
+              Start Uploading
             </button>
           )}
         </div>
       ) : (
         <AnimatePresence mode="popLayout">
           <div className={gridClass}>
-            {notes.map((note) => (
+            {notes.map((note, index) => (
               <MotionDiv
                 key={note._id}
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.2 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.4, delay: index * 0.05, ease: [0.23, 1, 0.32, 1] }}
+                className="h-full"
               >
                 <NoteCard note={note} onDelete={handleDeleteNote} viewMode={viewMode} compactMode={compactMode} />
               </MotionDiv>

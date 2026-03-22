@@ -35,10 +35,11 @@ const Login = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-          className="grid overflow-hidden rounded-[32px] border border-white/70 bg-white/90 shadow-[0_24px_80px_rgba(15,23,42,0.1)] backdrop-blur-xl lg:grid-cols-[1.05fr_0.95fr]"
+          className="grid overflow-hidden app-shell lg:grid-cols-[1.05fr_0.95fr]"
         >
-          <div className="flex flex-col justify-between bg-slate-900 p-8 text-white sm:p-10">
-            <div>
+          <div className="flex flex-col justify-between bg-slate-900 p-8 text-white sm:p-10 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 opacity-50 blur-3xl animate-pulse-glow" />
+            <div className="relative z-10">
               <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90">
                 <BookOpen className="h-4 w-4" />
                 Locker.ai

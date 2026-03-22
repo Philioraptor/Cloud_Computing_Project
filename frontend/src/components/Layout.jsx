@@ -33,10 +33,10 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
   ];
 
   const sidebarContent = (
-    <div className="flex h-full w-72 flex-col border-r border-slate-200/70 bg-white/80 backdrop-blur-xl">
-      <div className="border-b border-slate-200/70 px-6 py-5">
+    <div className="flex h-full w-72 flex-col border-r border-white/50 bg-white/40 backdrop-blur-3xl">
+      <div className="border-b border-white/50 px-6 py-5">
         <Link to="/" className="group flex items-center gap-3 outline-none">
-          <div className="rounded-2xl bg-slate-900 p-2.5 text-white transition-colors group-hover:bg-slate-800">
+          <div className="rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-500 p-2.5 text-white shadow-md transition-transform group-hover:scale-105 group-hover:shadow-indigo-500/30">
             <BookOpen className="h-4 w-4" />
           </div>
           <div>
@@ -49,10 +49,10 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
           </div>
         </Link>
 
-        <div className="mt-5 rounded-[22px] bg-stone-100 p-4">
+        <div className="mt-5 rounded-[22px] bg-white/60 border border-white/80 p-4 shadow-sm backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-white p-2 text-slate-900 shadow-sm">
-              <Sparkles className="h-4 w-4" />
+            <div className="rounded-2xl bg-white p-2 text-indigo-600 shadow-sm transition-transform hover:scale-105">
+              <Sparkles className="h-4 w-4 animate-pulse-glow" />
             </div>
             <div>
               <p className="text-sm font-bold text-slate-900">Sharper AI notes</p>
@@ -69,10 +69,10 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
         <div className="space-y-2">
           {navItems.map((item) => {
             const isActive = location.pathname === item.path && !item.action;
-            const baseClass = `flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-[14px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-slate-900 ${
+            const baseClass = `flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-[14px] font-bold tracking-wide outline-none transition-all duration-300 focus-visible:ring-4 focus-visible:ring-indigo-500/20 ${
               isActive
-                ? 'bg-slate-900 text-white'
-                : 'text-slate-600 hover:bg-stone-100 hover:text-slate-900'
+                ? 'bg-white text-indigo-600 border border-white/80 shadow-sm'
+                : 'text-slate-500 hover:bg-white/50 hover:text-slate-800 border border-transparent'
             }`;
 
             return (
@@ -179,8 +179,8 @@ const Topbar = ({ setMobileMenuOpen }) => {
         <div className="flex min-w-0 flex-1 flex-col gap-3 lg:flex-row lg:items-center">
           <div className="min-w-0 flex-1">
             <label htmlFor="search-field" className="sr-only">Search notes</label>
-            <div className="relative flex items-center rounded-2xl border border-slate-200 bg-stone-50 px-4 py-3 transition-all focus-within:border-slate-900 focus-within:ring-4 focus-within:ring-slate-900/5">
-              <Search className="mr-3 h-4 w-4 flex-shrink-0 text-slate-400" />
+            <div className="relative flex items-center rounded-2xl border border-white/60 bg-white/50 px-5 py-3.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] backdrop-blur-sm transition-all focus-within:border-indigo-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-indigo-500/20 hover:bg-white/70">
+              <Search className="mr-3 h-5 w-5 flex-shrink-0 text-slate-400" />
               <input
                 id="search-field"
                 className="w-full border-none bg-transparent p-0 text-sm font-medium text-slate-900 outline-none placeholder:text-slate-400"
@@ -210,8 +210,8 @@ const Topbar = ({ setMobileMenuOpen }) => {
               Controls
             </button>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-sm">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-stone-100 text-xs font-black text-slate-700">
+            <div className="flex items-center gap-3 rounded-2xl border border-white/60 bg-white/60 px-3 py-2 shadow-sm backdrop-blur-md transition-colors hover:bg-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50/80 text-xs font-black text-indigo-700 shadow-inner">
                 {getInitials(user?.name)}
               </div>
               <div className="hidden min-w-0 sm:block">

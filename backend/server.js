@@ -4,6 +4,7 @@ const cors = require('cors');
 const multer = require('multer');
 const connectDB = require('./config/db');
 const { connectCloudinary } = require('./config/cloudinary');
+const { connectPinecone } = require('./config/pinecone');
 
 // Load env vars
 dotenv.config();
@@ -14,10 +15,19 @@ connectDB();
 // Connect to Cloudinary
 connectCloudinary();
 
+// Connect to Pinecone
+connectPinecone();
+
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'https://cloud-computing-project-three.vercel.app'
+  ],
+  credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

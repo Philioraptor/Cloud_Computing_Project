@@ -46,9 +46,10 @@ const Signup = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-          className="grid overflow-hidden rounded-[32px] border border-white/70 bg-white/90 shadow-[0_24px_80px_rgba(15,23,42,0.1)] backdrop-blur-xl lg:grid-cols-[0.98fr_1.02fr]"
+          className="grid overflow-hidden app-shell lg:grid-cols-[0.98fr_1.02fr]"
         >
-          <div className="bg-stone-100 p-8 sm:p-10">
+          <div className="bg-stone-100 p-8 sm:p-10 relative overflow-hidden">
+            <div className="absolute top-0 right-0 -z-10 w-96 h-96 bg-purple-400/20 rounded-full blur-[100px] animate-fade-in" />
             <div className="chip mb-4">
               <Zap className="h-3.5 w-3.5" />
               Create workspace

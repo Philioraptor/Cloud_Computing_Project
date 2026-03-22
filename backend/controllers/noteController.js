@@ -2,8 +2,9 @@ const Note = require('../models/Note');
 const path = require('path');
 const { Readable } = require('stream');
 const { cloudinary } = require('../config/cloudinary');
-const { generateSummaryAndKeywords } = require('../services/ai');
+const { generateSummaryAndKeywords, generateEmbedding } = require('../services/ai');
 const { PDFParse } = require('pdf-parse');
+const { getPineconeIndex } = require('../config/pinecone');
 
 // Helper to upload buffer to Cloudinary using a stream
 const streamUploadToCloudinary = (buffer, folderName) => {
@@ -78,6 +79,7 @@ const uploadNote = async (req, res) => {
 
     // 3. Generate Summary & Keywords via AI
     const { summary, keywords } = await generateSummaryAndKeywords(extractedText);
+    const embedding = await generateEmbedding(extractedText);
 
     // 4. Save to DB
     const note = await Note.create({
@@ -90,6 +92,23 @@ const uploadNote = async (req, res) => {
       summary,
       keywords,
     });
+
+    // 5. Save to Pinecone
+    try {
+      const index = getPineconeIndex();
+      if (index && embedding) {
+        await index.upsert([{
+          id: note._id.toString(),
+          values: embedding,
+          metadata: {
+            userId: req.user._id.toString(),
+            fileName: originalname,
+          }
+        }]);
+      }
+    } catch (pcError) {
+      console.error('Pinecone Upsert Error:', pcError);
+    }
 
     res.status(201).json(note);
   } catch (error) {
@@ -153,6 +172,16 @@ const deleteNote = async (req, res) => {
       await cloudinary.uploader.destroy(note.publicId, { resource_type: 'raw' });
     }
 
+    // Remove from Pinecone
+    try {
+      const index = getPineconeIndex();
+      if (index) {
+        await index.deleteOne(note._id.toString());
+      }
+    } catch (pcError) {
+      console.error('Pinecone delete error:', pcError);
+    }
+
     await note.deleteOne();
 
     res.status(200).json({ id: req.params.id, message: 'Note deleted' });
@@ -173,18 +202,48 @@ const searchNotes = async (req, res) => {
       return res.status(400).json({ message: 'Search query is required' });
     }
 
-    const searchOptions = {
-      userId: req.user._id,
-      $or: [
-        { fileName: { $regex: q, $options: 'i' } },
-        { summary: { $regex: q, $options: 'i' } },
-        { keywords: { $regex: q, $options: 'i' } }
-      ]
-    };
+    let notes = [];
+    const index = getPineconeIndex();
+    
+    if (index) {
+      // 1. Semantic Search via Pinecone
+      try {
+        const queryEmbedding = await generateEmbedding(q);
+        if (queryEmbedding) {
+          const searchResponse = await index.query({
+            vector: queryEmbedding,
+            topK: 10,
+            includeMetadata: false,
+            filter: { userId: req.user._id.toString() }
+          });
+          
+          if (searchResponse.matches && searchResponse.matches.length > 0) {
+            const matchIds = searchResponse.matches.map(m => m.id);
+            notes = await Note.find({ _id: { $in: matchIds } });
+            // Sort back to match Pinecone's relevance ordering
+            notes.sort((a, b) => matchIds.indexOf(a._id.toString()) - matchIds.indexOf(b._id.toString()));
+          }
+        }
+      } catch (pcError) {
+        console.error('Pinecone Query Error:', pcError);
+      }
+    }
 
-    const notes = await Note.find(searchOptions).sort({ createdAt: -1 });
+    if (notes.length === 0) {
+      const searchOptions = {
+        userId: req.user._id,
+        $or: [
+          { fileName: { $regex: q, $options: 'i' } },
+          { summary: { $regex: q, $options: 'i' } },
+          { keywords: { $regex: q, $options: 'i' } }
+        ]
+      };
+      notes = await Note.find(searchOptions).sort({ createdAt: -1 });
+    }
+
     res.status(200).json(notes);
   } catch (error) {
+    console.error('Search error', error);
     res.status(500).json({ message: 'Server error during search' });
   }
 };

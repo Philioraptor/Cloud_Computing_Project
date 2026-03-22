@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap');
+
 @layer base {
   :root {
     color-scheme: light;
@@ -18,91 +20,116 @@
   }
 
   body {
-    @apply bg-stone-100 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    font-family: "Avenir Next", "Satoshi", "Segoe UI", sans-serif;
+    @apply text-slate-900 antialiased selection:bg-indigo-200 selection:text-indigo-900;
+    font-family: "Inter", "Outfit", sans-serif;
+    background-color: #fafaf9;
     background-image:
-      radial-gradient(circle at top left, rgba(99, 102, 241, 0.08), transparent 28%),
-      radial-gradient(circle at top right, rgba(20, 184, 166, 0.08), transparent 24%),
-      linear-gradient(180deg, #f8fafc 0%, #f4f4f5 100%);
+      radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.15), transparent 30%),
+      radial-gradient(circle at 85% 90%, rgba(20, 184, 166, 0.12), transparent 35%),
+      radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.08), transparent 50%),
+      linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(250,250,249,0.3) 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Outfit", "Inter", sans-serif;
   }
 
   a {
-    @apply transition-colors;
+    @apply transition-all duration-300;
   }
 }
 
 @layer components {
+  /* Premium Glassmorphism Shells */
   .app-shell {
-    @apply rounded-[28px] border border-white/70 bg-white/90 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur-xl;
+    @apply rounded-[32px] border border-white/60 bg-white/60 shadow-[0_30px_60px_-15px_rgba(15,23,42,0.1),0_0_0_1px_rgba(15,23,42,0.02)] backdrop-blur-3xl transition-all duration-500 hover:shadow-[0_45px_80px_-20px_rgba(15,23,42,0.15)];
   }
 
   .surface-card {
-    @apply rounded-[24px] border border-slate-200/70 bg-white shadow-[0_12px_30px_rgba(15,23,42,0.05)];
+    @apply rounded-[28px] border border-white/80 bg-white/70 shadow-[0_15px_35px_rgba(15,23,42,0.05)] backdrop-blur-xl transition-all duration-300 hover:shadow-[0_20px_45px_rgba(15,23,42,0.08)] hover:bg-white/90 hover:-translate-y-1;
   }
 
+  .glass-card {
+    @apply relative overflow-hidden rounded-[24px] border border-white/40 bg-white/40 shadow-xl backdrop-blur-2xl transition-all duration-500 hover:bg-white/60;
+  }
+  
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 -z-10 bg-gradient-to-br from-white/40 to-white/10 opacity-0 transition-opacity duration-500;
+  }
+  .glass-card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Fancy Buttons */
   .flat-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-900 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-[15px] font-semibold tracking-wide transition-all duration-300 outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30 disabled:pointer-events-none disabled:opacity-50 active:scale-95;
   }
 
   .flat-btn-primary {
-    @apply flat-btn bg-slate-900 text-white hover:bg-slate-800 focus-visible:ring-slate-900;
+    @apply flat-btn bg-slate-900 text-white hover:bg-slate-800 hover:shadow-[0_10px_25px_-5px_rgba(15,23,42,0.4)];
   }
 
   .flat-btn-secondary {
-    @apply flat-btn border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-slate-500;
+    @apply flat-btn border border-slate-200/80 bg-white/80 text-slate-700 backdrop-blur-sm hover:border-slate-300 hover:bg-white hover:shadow-[0_10px_25px_-5px_rgba(15,23,42,0.1)];
   }
 
   .flat-btn-danger {
-    @apply flat-btn border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 focus-visible:ring-red-500;
+    @apply flat-btn border border-red-200/80 bg-red-50/80 text-red-700 backdrop-blur-sm hover:bg-red-100/90 hover:shadow-[0_10px_25px_-5px_rgba(239,68,68,0.2)];
+  }
+  
+  .btn-glowing {
+    @apply flat-btn relative overflow-hidden bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 bg-[length:200%_auto] text-white shadow-[0_10px_30px_-10px_rgba(99,102,241,0.5)] transition-all duration-500 hover:bg-[100%_auto] hover:shadow-[0_15px_40px_-10px_rgba(99,102,241,0.7)];
   }
 
+  /* Neo-brutalism inputs turned glass */
   .flat-input {
-    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] outline-none transition-all placeholder:text-slate-400 focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5;
+    @apply w-full rounded-2xl border border-white/50 bg-white/60 px-5 py-4 text-[15px] font-medium text-slate-900 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] backdrop-blur-sm outline-none transition-all placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-500/20;
   }
 
   .flat-label {
-    @apply mb-2 block text-sm font-semibold text-slate-700;
+    @apply mb-2 block text-[15px] font-semibold tracking-wide text-slate-700;
   }
 
   .segmented {
-    @apply inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-white p-1 shadow-sm;
+    @apply inline-flex items-center gap-1.5 rounded-2xl border border-white/60 bg-white/50 p-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.03)] backdrop-blur-md;
   }
 
   .segment {
-    @apply rounded-xl px-3 py-2 text-sm font-semibold text-slate-500 transition-colors;
+    @apply rounded-xl px-4 py-2 text-sm font-bold tracking-wide text-slate-500 transition-all duration-300 hover:text-slate-700;
   }
 
   .segment-active {
-    @apply bg-slate-900 text-white shadow-sm;
+    @apply bg-white text-indigo-600 shadow-md;
   }
 
   .chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600;
+    @apply inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/60 px-3.5 py-1.5 text-[13px] font-bold tracking-wide text-slate-600 shadow-sm backdrop-blur-sm transition-all duration-300 hover:shadow-md hover:bg-white;
   }
 
   .toggle-row {
-    @apply flex items-center justify-between gap-4 rounded-[22px] border border-slate-200 bg-white px-4 py-4 shadow-sm;
+    @apply flex items-center justify-between gap-4 rounded-[24px] border border-white/50 bg-white/50 px-5 py-5 shadow-sm backdrop-blur-sm transition-all hover:bg-white/70;
   }
 
   .toggle {
-    @apply relative inline-flex h-7 w-12 items-center rounded-full border transition-colors duration-200;
+    @apply relative inline-flex h-8 w-14 items-center rounded-full border transition-colors duration-300 outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30;
   }
 
   .toggle[data-checked="true"] {
-    @apply border-slate-900 bg-slate-900;
+    @apply border-indigo-500 bg-indigo-500;
   }
 
   .toggle[data-checked="false"] {
-    @apply border-slate-300 bg-slate-200;
+    @apply border-slate-300 bg-slate-200/80;
   }
 
   .toggle-thumb {
-    @apply inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200;
+    @apply inline-block h-6 w-6 rounded-full bg-white shadow-md transition-transform duration-300 ease-out;
   }
 
   .toggle[data-checked="true"] .toggle-thumb {
-    transform: translateX(22px);
+    transform: translateX(26px);
   }
 
   .toggle[data-checked="false"] .toggle-thumb {
@@ -110,14 +137,14 @@
   }
 }
 
-/* Custom minimal scrollbar */
+/* Custom premium scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+  @apply bg-slate-300/80 backdrop-blur-sm rounded-full hover:bg-indigo-400 transition-colors border-2 border-transparent bg-clip-padding;
 }

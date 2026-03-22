@@ -94,7 +94,7 @@ const NoteDetails = () => {
         </div>
       </div>
 
-      <div className="surface-card mb-10 p-7 sm:p-9">
+      <div className="glass-card mb-10 p-7 sm:p-9">
         <div className="mb-5 text-6xl">
           {note.fileType === 'application/pdf' ? '📕' : '📄'}
         </div>
@@ -140,7 +140,7 @@ const NoteDetails = () => {
             <h2 className="text-xl font-black text-slate-900">AI Summary</h2>
           </div>
 
-          <div className="surface-card p-7 sm:p-9">
+          <div className="glass-card p-7 sm:p-9">
             {note.summary ? (
               <p className="whitespace-pre-wrap text-[17px] font-medium leading-relaxed text-slate-700">
                 {note.summary}

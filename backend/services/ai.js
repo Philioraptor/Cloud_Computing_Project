@@ -78,4 +78,21 @@ const generateSummaryAndKeywords = async (text) => {
   }
 };
 
-module.exports = { generateSummaryAndKeywords };
+const generateEmbedding = async (text) => {
+  if (!text || text.trim() === '') return null;
+  try {
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    // Truncate to avoid exceeding embedding token limits
+    const truncatedText = text.substring(0, 10000); 
+    const response = await ai.models.embedContent({
+      model: 'text-embedding-004',
+      contents: truncatedText,
+    });
+    return response.embeddings?.[0]?.values || null;
+  } catch (error) {
+    console.error('Generating embedding failed:', error);
+    return null;
+  }
+};
+
+module.exports = { generateSummaryAndKeywords, generateEmbedding };
