@@ -4,7 +4,6 @@ const cors = require('cors');
 const multer = require('multer');
 const connectDB = require('./config/db');
 const { connectCloudinary } = require('./config/cloudinary');
-const { connectPinecone } = require('./config/pinecone');
 
 // Load env vars
 dotenv.config();
@@ -15,8 +14,6 @@ connectDB();
 // Connect to Cloudinary
 connectCloudinary();
 
-// Connect to Pinecone
-connectPinecone();
 
 const app = express();
 
